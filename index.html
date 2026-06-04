@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Felipe Rodrigues | Links</title>
+  <meta name="description" content="Conteúdo que transforma seu dia. Fé, propósito, liderança e mentalidade com Felipe Rodrigues." />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Felipe Rodrigues | Links" />
+  <meta property="og:description" content="Conteúdo que transforma seu dia. Fé, propósito, liderança e mentalidade." />
+  <meta property="og:image" content="imagens/hero-2.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230B1F3A'/><text x='50' y='68' font-size='58' font-family='Georgia,serif' fill='%23D4AF37' text-anchor='middle'>F</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Jost:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy-900: #060f1f;
+      --navy-800: #0b1f3a;
+      --navy-700: #122a4d;
+      --navy-600: #1a3a66;
+      --gold: #d4af37;
+      --gold-hi: #f4e3a1;     /* brilho metálico */
+      --gold-soft: #e8cd7e;
+      --gold-deep: #b8902c;
+      --gold-lo: #9c6f1d;      /* sombra metálica */
+      --metal: linear-gradient(180deg, var(--gold-hi) 0%, var(--gold) 42%, var(--gold-deep) 72%, var(--gold-lo) 100%);
+      --text: #f4f1e8;
+      --text-mut: #aebdd4;
+      --line: rgba(212, 175, 55, 0.22);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Manrope', -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1100px 600px at 50% -8%, rgba(212,175,55,0.14), transparent 60%),
+        radial-gradient(900px 500px at 50% 110%, rgba(26,58,102,0.55), transparent 60%),
+        linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 45%, var(--navy-900) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 0 20px 60px;   /* sem padding no topo: a hero encosta na borda */
+      position: relative;
+      z-index: 1;             /* conteúdo acima das formas flutuantes */
+    }
+
+    /* texto em dourado metálico (clip de gradiente) */
+    .metal-text {
+      background: var(--metal);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+    /* rótulos refinados em Jost */
+    .kicker, .pillars .kicker, .orbit-label, .ring-core .nm,
+    .scroll-hint, .footer {
+      font-family: 'Jost', sans-serif;
+    }
+
+    /* ---------- FORMAS GEOMÉTRICAS FLUTUANTES (efeito HeroGeometric em CSS) ---------- */
+    .bg-shapes {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .shape {
+      position: absolute;
+      opacity: 0;
+      animation: shapeIn 2.4s cubic-bezier(0.23, 0.86, 0.39, 0.96) forwards;
+    }
+    .pill {
+      display: block;
+      border-radius: 9999px;
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      border: 2px solid rgba(212, 175, 55, 0.18);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+      animation: floatY 12s ease-in-out infinite;
+    }
+    .pill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 50% 50%, rgba(212,175,55,0.18), transparent 70%);
+    }
+    .pill.gold { background: linear-gradient(to right, rgba(212,175,55,0.16), transparent); }
+    .pill.blue {
+      background: linear-gradient(to right, rgba(70,120,200,0.20), transparent);
+      border-color: rgba(120,160,220,0.22);
+    }
+    .pill.blue::after { background: radial-gradient(circle at 50% 50%, rgba(120,160,220,0.18), transparent 70%); }
+
+    @keyframes shapeIn {
+      from { opacity: 0; transform: translateY(-150px) rotate(calc(var(--r) - 15deg)); }
+      to   { opacity: 1; transform: translateY(0) rotate(var(--r)); }
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(15px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .shape, .pill { animation: none; opacity: 1; }
+    }
+
+    /* ---------- ANEL DE PILARES (efeito SpinningLogos em CSS) ---------- */
+    .pillars { margin-top: 48px; text-align: center; }
+    .pillars .kicker {
+      font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-soft);
+    }
+    .pillars h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700; font-size: 26px; margin-top: 4px;
+    }
+    .pillars h2 span {
+      background: var(--metal);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
+    }
+
+    .ring-wrap { display: flex; justify-content: center; margin-top: 26px; }
+    .ring-stage { position: relative; width: 320px; height: 320px; }
+
+    .ring {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: radial-gradient(circle, rgba(26,58,102,0.28), transparent 68%);
+      border: 1px solid var(--line);
+    }
+    .ring-spin { position: absolute; inset: 0; animation: spin-slow 40s linear infinite; }
+
+    .orbit-slot { position: absolute; width: 56px; height: 56px; }
+    .orbit-item {
+      position: relative; width: 56px; height: 56px;
+      animation: spin-reverse 40s linear infinite;   /* contra-gira p/ ficar de pé */
+    }
+    .bubble {
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(180deg, var(--card), #0c2040);
+      border: 1.5px solid var(--gold); color: var(--gold);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    }
+    .bubble svg { width: 26px; height: 26px; }
+    .orbit-label {
+      position: absolute; top: calc(100% + 5px); left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px; letter-spacing: 0.5px; font-weight: 600;
+      color: var(--gold-soft); white-space: nowrap;
+    }
+
+    .ring-center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .ring-core {
+      width: 142px; height: 142px; border-radius: 50%;
+      background: linear-gradient(180deg, #0c2040, var(--navy-900));
+      border: 3px solid var(--line);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: inset 0 2px 22px rgba(0,0,0,0.55);
+    }
+    .ring-core .mono {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 38px; font-weight: 700; line-height: 1;
+      background: var(--metal);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
+    }
+    .ring-core .nm {
+      font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--text-mut); margin-top: 5px;
+    }
+
+    @keyframes spin-slow    { to { transform: rotate(360deg); } }
+    @keyframes spin-reverse { to { transform: rotate(-360deg); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ring-spin, .orbit-item { animation: none; }
+    }
+    @media (max-width: 360px) {
+      .ring-stage { transform: scale(0.88); }
+    }
+
+    /* ---------- HERO (ponta a ponta + tilt 3D no scroll) ---------- */
+    .hero {
+      display: block;
+      /* fura a coluna central e ocupa 100% da largura da tela */
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      margin-bottom: 8px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.55);
+      transition: filter .25s ease;
+    }
+    .hero img { width: 100%; height: auto; display: block; }
+    .hero:hover { filter: brightness(1.06); }
+
+    /* efeito ContainerScroll: inclinada ao entrar na tela, deita reto ao subir */
+    @keyframes heroTilt {
+      from { transform: perspective(1400px) rotateX(28deg) scale(0.88); }
+      to   { transform: perspective(1400px) rotateX(0deg)  scale(1); }
+    }
+    @supports (animation-timeline: view()) {
+      .hero {
+        transform-origin: center bottom;
+        animation: heroTilt linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 45%;
+        will-change: transform;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero { animation: none !important; transform: none !important; }
+    }
+
+    /* ---------- ABERTURA (dá espaço p/ a hero animar ao rolar) ---------- */
+    .intro {
+      min-height: 64vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 28px 0 16px;
+    }
+    .intro .hi {
+      font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold-soft); margin-bottom: 10px;
+    }
+    .intro .name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700; font-size: 40px; line-height: 1.05;
+    }
+    .intro .name span { color: var(--gold); }
+    .intro .role {
+      margin-top: 10px; font-size: 13.5px; color: var(--text-mut);
+      max-width: 300px; line-height: 1.5;
+    }
+    .scroll-hint {
+      margin-top: 34px;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      color: var(--gold-soft);
+      font-size: 10.5px; letter-spacing: 2px; text-transform: uppercase;
+    }
+    .scroll-hint svg { width: 22px; height: 22px; animation: bounce 1.8s ease-in-out infinite; }
+    @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+    @media (prefers-reduced-motion: reduce) { .scroll-hint svg { animation: none; } }
+
+    /* ---------- TÍTULO DA SEÇÃO ---------- */
+    .section-label {
+      text-align: center;
+      margin: 34px 0 22px;
+    }
+    .section-label .kicker {
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+    }
+    .section-label h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 26px;
+      margin-top: 4px;
+    }
+    .section-label h1 span { color: var(--gold); }
+    .section-label .quote {
+      font-style: italic;
+      font-size: 23px;
+      line-height: 1.35;
+      letter-spacing: 0.3px;
+      color: var(--text);
+    }
+
+    .divider {
+      width: 64px; height: 2px;
+      margin: 14px auto 0;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      position: relative;
+    }
+    .divider::before {
+      content: "";
+      position: absolute; left: 50%; top: 50%;
+      width: 7px; height: 7px;
+      transform: translate(-50%, -50%) rotate(45deg);
+      background: var(--gold);
+    }
+
+    /* ---------- CARDS DE LINK (arte cheia) ---------- */
+    .links { display: flex; flex-direction: column; gap: 18px; }
+
+    .card {
+      position: relative;
+      display: block;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--navy-800);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.4);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .card img { width: 100%; height: auto; display: block; }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 16px 38px rgba(0,0,0,0.55), 0 0 0 1px rgba(212,175,55,0.28);
+    }
+    /* brilho dourado deslizante (sheen) */
+    .card::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,0.14) 47%, rgba(255,245,210,0.28) 50%, rgba(255,255,255,0.14) 53%, transparent 68%);
+      transform: translateX(-120%);
+      transition: transform .85s cubic-bezier(0.22, 0.61, 0.36, 1);
+      pointer-events: none;
+    }
+    .card:hover::after { transform: translateX(120%); }
+
+    /* reveal ao rolar (entra com fade-up) */
+    @keyframes revealUp {
+      from { opacity: 0; transform: translateY(34px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @supports (animation-timeline: view()) {
+      .reveal, .section-label, .socials, .pillars {
+        animation: revealUp linear both;
+        animation-timeline: view();
+        animation-range: entry 4% cover 32%;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .section-label, .socials, .pillars { animation: none !important; opacity: 1 !important; transform: none !important; }
+      .card::after { display: none; }
+    }
+
+    /* ---------- REDES SOCIAIS ---------- */
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .social {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.02);
+      color: var(--gold-soft);
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease, color .2s ease;
+    }
+    .social:hover { transform: translateY(-3px); background: var(--gold); color: var(--navy-900); }
+    .social svg { width: 20px; height: 20px; }
+
+    /* ---------- RODAPÉ ---------- */
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 11.5px;
+      letter-spacing: 1px;
+      color: rgba(174,189,212,0.5);
+    }
+    .footer span { color: var(--gold); }
+
+    @media (max-width: 360px) {
+      .wrap { padding: 20px 14px 48px; }
+      .section-label h1 { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ FORMAS GEOMÉTRICAS FLUTUANTES (fundo) ============ -->
+  <div class="bg-shapes" aria-hidden="true">
+    <span class="shape" style="--r:12deg; top:14%; left:-14%; animation-delay:.3s">
+      <span class="pill gold" style="width:340px; height:88px; animation-delay:.3s"></span>
+    </span>
+    <span class="shape" style="--r:-15deg; top:68%; right:-12%; animation-delay:.5s">
+      <span class="pill blue" style="width:300px; height:80px; animation-delay:.5s"></span>
+    </span>
+    <span class="shape" style="--r:-8deg; bottom:8%; left:4%; animation-delay:.4s">
+      <span class="pill gold" style="width:190px; height:58px; animation-delay:.4s"></span>
+    </span>
+    <span class="shape" style="--r:20deg; top:8%; right:12%; animation-delay:.6s">
+      <span class="pill blue" style="width:130px; height:42px; animation-delay:.6s"></span>
+    </span>
+    <span class="shape" style="--r:-22deg; top:40%; left:8%; animation-delay:.7s">
+      <span class="pill gold" style="width:100px; height:32px; animation-delay:.7s"></span>
+    </span>
+  </div>
+
+  <main class="wrap">
+
+    <!-- ============ ABERTURA ============ -->
+    <section class="intro">
+      <div class="scroll-hint">
+        <span>Role para ver</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+      </div>
+    </section>
+
+    <!-- ============ HERO (banner do topo) ============ -->
+    <!-- Clicável: troque o href pelo destino principal -->
+    <a class="hero" href="#" target="_blank" rel="noopener" aria-label="Felipe Rodrigues">
+      <img src="imagens/hero-2.png" alt="Felipe Rodrigues — Conteúdo que transforma seu dia" />
+    </a>
+
+    <!-- ============ TÍTULO ============ -->
+    <div class="section-label">
+      <h1 class="quote">Clareza para quem <span class="metal-text">decide</span>.<br />Segurança para quem <span class="metal-text">executa</span>.</h1>
+      <div class="divider"></div>
+    </div>
+
+    <!-- ============ CARDS DE LINK (cada arte é um produto) ============ -->
+    <!-- Cada card é a arte inteira, clicável. Para adicionar mais, copie um bloco <a class="card">. -->
+    <nav class="links">
+
+      <div class="reveal">
+        <a class="card" href="#" target="_blank" rel="noopener" aria-label="Licita Belém">
+          <img src="imagens/link-1.png" alt="Licita Belém 2026 — a elite da gestão pública reunida" />
+        </a>
+      </div>
+
+      <div class="reveal">
+        <a class="card" href="https://www.instagram.com/channel/AbZoefdVUH3LZ7Vr/?igsh=MXgwb2tmcHh0ZDZ1dQ==" target="_blank" rel="noopener" aria-label="Club Antes das 06">
+          <img src="imagens/link-2.png" alt="Club Antes das 06 — um insight diário para transformar seu dia" />
+        </a>
+      </div>
+
+      <div class="reveal">
+        <a class="card" href="https://form.respondi.app/Ahz6MPaD" target="_blank" rel="noopener" aria-label="Conheça a SoulSet">
+          <img src="imagens/link-3.png" alt="Conheça a SoulSet — licita pro, estratégia, mentalidade, ação e segurança" />
+        </a>
+      </div>
+
+    </nav>
+
+    <!-- ============ REDES SOCIAIS ============ -->
+    <div class="socials">
+      <a class="social" href="#" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a class="social" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.42 5.82c0 4.54-3.7 8.24-8.25 8.24a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24Zm-3.06 4.4c-.14 0-.38.05-.58.27-.2.22-.76.75-.76 1.82 0 1.08.78 2.12.89 2.27.11.14 1.54 2.36 3.74 3.31 1.83.79 2.2.63 2.6.59.4-.04 1.28-.52 1.46-1.03.18-.5.18-.94.13-1.03-.05-.09-.2-.14-.42-.25-.22-.11-1.28-.63-1.48-.7-.2-.07-.34-.11-.49.11-.14.22-.56.7-.69.85-.13.14-.25.16-.47.05-.22-.11-.93-.34-1.76-1.09-.65-.58-1.09-1.3-1.22-1.51-.13-.22-.01-.34.1-.45.1-.1.22-.25.32-.38.11-.13.14-.22.22-.36.07-.14.04-.27-.02-.38-.05-.11-.49-1.18-.67-1.62-.18-.43-.36-.37-.49-.38-.13 0-.27-.01-.42-.01Z"/></svg>
+      </a>
+      <a class="social" href="#" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 9.71a8.5 8.5 0 0 0-.91-4.13 2.92 2.92 0 0 0-1.72-1A78.36 78.36 0 0 0 12 4.27a78.45 78.45 0 0 0-8.34.3 2.87 2.87 0 0 0-1.46.74c-.9.83-1 2.25-1.1 3.45a48.29 48.29 0 0 0 0 6.48 9.55 9.55 0 0 0 .3 2 3.14 3.14 0 0 0 .71 1.36 2.86 2.86 0 0 0 1.49.78 45.18 45.18 0 0 0 6.5.33c3.5.05 6.57 0 10.2-.28a2.88 2.88 0 0 0 1.53-.78 2.49 2.49 0 0 0 .61-1 10.58 10.58 0 0 0 .52-3.4c.04-.56.04-3.94.04-4.94ZM9.74 14.85V8.66l5.92 3.11c-1.66.92-3.85 1.96-5.92 3.08Z"/></svg>
+      </a>
+      <a class="social" href="#" target="_blank" rel="noopener" aria-label="E-mail">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+      </a>
+    </div>
+
+    <!-- ============ ANEL DE PILARES (giratório) ============ -->
+    <section class="pillars">
+      <p class="kicker">O que me move</p>
+      <h2>Meus <span>pilares</span></h2>
+
+      <div class="ring-wrap">
+        <div class="ring-stage">
+          <div class="ring"></div>
+
+          <div class="ring-spin">
+            <!-- Fé -->
+            <div class="orbit-slot" style="top:calc(50% - 28px + 0px); left:calc(50% - 28px + 120px)">
+              <div class="orbit-item">
+                <div class="bubble">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><rect x="10" y="3" width="4" height="18" rx="1"/><rect x="6" y="8" width="12" height="4" rx="1"/></svg>
+                </div>
+                <span class="orbit-label">Fé</span>
+              </div>
+            </div>
+            <!-- Propósito -->
+            <div class="orbit-slot" style="top:calc(50% - 28px + 93.82px); left:calc(50% - 28px + 74.82px)">
+              <div class="orbit-item">
+                <div class="bubble">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+                </div>
+                <span class="orbit-label">Propósito</span>
+              </div>
+            </div>
+            <!-- Mentalidade -->
+            <div class="orbit-slot" style="top:calc(50% - 28px + 116.99px); left:calc(50% - 28px + -26.70px)">
+              <div class="orbit-item">
+                <div class="bubble">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1h6c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>
+                </div>
+                <span class="orbit-label">Mentalidade</span>
+              </div>
+            </div>
+            <!-- Saúde -->
+            <div class="orbit-slot" style="top:calc(50% - 28px + 52.07px); left:calc(50% - 28px + -108.12px)">
+              <div class="orbit-item">
+                <div class="bubble">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                </div>
+                <span class="orbit-label">Saúde</span>
+              </div>
+            </div>
+            <!-- Família -->
+            <div class="orbit-slot" style="top:calc(50% - 28px + -52.07px); left:calc(50% - 28px + -108.12px)">
+              <div class="orbit-item">
+                <div class="bubble">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <span class="orbit-label">Família</span>
+              </div>
+            </div>
+            <!-- Liderança -->
+            <div class="orbit-slot" style="top:calc(50% - 28px + -116.99px); left:calc(50% - 28px + -26.70px)">
+              <div class="orbit-item">
+                <div class="bubble">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.8 1.3 7L12 18l-6.3 3.2L7 14.2l-5-4.8 7-.9z"/></svg>
+                </div>
+                <span class="orbit-label">Liderança</span>
+              </div>
+            </div>
+            <!-- Trabalho -->
+            <div class="orbit-slot" style="top:calc(50% - 28px + -93.82px); left:calc(50% - 28px + 74.82px)">
+              <div class="orbit-item">
+                <div class="bubble">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+                </div>
+                <span class="orbit-label">Trabalho</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ring-center">
+            <div class="ring-core">
+              <span class="mono">FR</span>
+              <span class="nm">Felipe Rodrigues</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RODAPÉ ============ -->
+    <footer class="footer">
+      © 2026 <span>Felipe Rodrigues</span> · Advogado e especialista em licitações e contratos
+    </footer>
+
+  </main>
+</body>
+</html>
