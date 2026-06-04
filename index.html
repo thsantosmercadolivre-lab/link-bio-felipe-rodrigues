@@ -330,6 +330,12 @@
       pointer-events: none;
     }
     .card:hover::after { transform: translateX(120%); }
+    /* brilho disparado por scroll no mobile (sem hover) */
+    .card.shine::after { animation: sheenSweep 1s ease 0.15s 1; }
+    @keyframes sheenSweep {
+      from { transform: translateX(-120%); }
+      to   { transform: translateX(120%); }
+    }
 
     /* reveal ao rolar (entra com fade-up) */
     @keyframes revealUp {
@@ -558,5 +564,64 @@
     </footer>
 
   </main>
+
+  <!-- Fallback dos efeitos de scroll p/ navegadores sem animation-timeline (ex.: Safari/iPhone) -->
+  <script>
+    (function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var hasNative = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+      if (reduce || hasNative) return; // já tratado por CSS nativo ou desativado pelo usuário
+
+      /* 1) HERO — inclina ao entrar e deita reto conforme sobe */
+      var hero = document.querySelector('.hero');
+      if (hero) {
+        var ticking = false;
+        var updateHero = function () {
+          ticking = false;
+          var vh = window.innerHeight || document.documentElement.clientHeight;
+          var rect = hero.getBoundingClientRect();
+          var p = (vh - rect.top) / (vh * 0.55);
+          p = Math.max(0, Math.min(1, p));
+          var rx = 28 * (1 - p);
+          var sc = 0.88 + 0.12 * p;
+          hero.style.transform = 'perspective(1400px) rotateX(' + rx.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+        };
+        var onScroll = function () {
+          if (!ticking) { ticking = true; requestAnimationFrame(updateHero); }
+        };
+        hero.style.transformOrigin = 'center bottom';
+        hero.style.willChange = 'transform';
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll, { passive: true });
+        updateHero();
+      }
+
+      /* 2) REVEAL + BRILHO — só com IntersectionObserver disponível */
+      if (!('IntersectionObserver' in window)) return;
+
+      var revealEls = document.querySelectorAll('.reveal, .section-label, .socials, .pillars');
+      revealEls.forEach(function (el) {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(34px)';
+        el.style.transition = 'opacity .7s ease, transform .7s cubic-bezier(0.22,0.61,0.36,1)';
+        el.style.willChange = 'opacity, transform';
+      });
+
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var el = entry.target;
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+          // dispara o brilho do card quando ele aparece
+          var card = el.querySelector ? el.querySelector('.card') : null;
+          if (card) { card.classList.add('shine'); }
+          io.unobserve(el);
+        });
+      }, { threshold: 0.18 });
+
+      revealEls.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
 </body>
 </html>
